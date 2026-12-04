@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Motor Wiring Practice",
+  "short_name": "Motor Wiring",
+  "description": "Practice wiring a 3-wire start/stop station to a motor starter.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0e1318",
+  "theme_color": "#18202a",
+  "lang": "en",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

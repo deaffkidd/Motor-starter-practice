@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#18202a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Motor Wiring">
+<meta name="format-detection" content="telephone=no">
+<title>Motor Wiring Practice</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="row top">
+      <div class="title">&#9889; Motor Wiring Practice</div>
+      <div class="seg" id="volt"><button type="button" data-v="120">120V</button><button type="button" data-v="240">240V</button></div>
+    </div>
+    <div class="seg wide" id="levels">
+      <button type="button" data-l="1">L1 Basic</button><button type="button" data-l="2">L2 +Overload</button><button type="button" data-l="3">L3 2 Stations</button>
+    </div>
+    <div class="tools" id="tools">
+      <button type="button" id="bCheck" class="primary">Check</button>
+      <button type="button" id="bTest">Test run</button>
+      <button type="button" id="bHint">Hint</button>
+      <button type="button" id="bSol">Solution</button>
+      <button type="button" id="bUndo">Undo</button>
+      <button type="button" id="bReset" class="danger">Reset</button>
+    </div>
+  </header>
+  <div id="ios-tip" hidden><span>To install: tap the Share button, then <b>Add to Home Screen</b>.</span><button type="button" id="ios-tip-x" aria-label="Dismiss">OK</button></div>
+  <main id="main">
+    <div id="lvdesc"></div>
+    <canvas id="cv"></canvas>
+    <div id="spacer"></div>
+  </main>
+  <div id="testbar" hidden>
+    <div id="status"></div>
+    <div id="why"></div>
+    <div id="btns"></div>
+  </div>
+  <div id="sheet" hidden>
+    <div class="sheethead"><div id="sheettitle"></div><button type="button" id="sheetclose">&#10005;</button></div>
+    <div id="sheetbody"></div>
+    <div id="sheetactions"></div>
+  </div>
+  <div id="toast"></div>
+</div>
+<script src="checker.js"></script>
+<script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js', { scope: './' });
+  });
+}
+</script>
+</body>
+</html>
